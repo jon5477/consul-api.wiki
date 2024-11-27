@@ -27,6 +27,7 @@ This token can be assigned like so:
 // during client construction
 ConsulRawClient.Builder b = ...;
 ConsulClient client = new ConsulClient(b.build(), "my-consul-acl-token"); // passing as CharSequence (less secure method)
+// or...
 char[] consulAclToken = ...;
 ConsulClient client = new ConsulClient(b.build(), consulAclToken); // passing as char[] (preferred, more secure method)
 
