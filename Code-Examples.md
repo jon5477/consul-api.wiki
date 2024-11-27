@@ -19,6 +19,14 @@ ConsulRawClient.Builder b = new ConsulRawClient.Builder()
 ConsulClient client = new ConsulClient(b.build());
 ```
 
+## Migrating from TlsConfig to SSLContext
+The `com.ecwid.consul.transport.ClientUtils` class contains a method `createSSLContext` that can allow you to migrate from your existing `TlsConfig` to an `SSLContext`. This is called internally when the `ConsulRawClient` is built with a `TlsConfig` instance, please note that SSL hostname verification is disabled when using this option. If you need SSL hostname verification, please use `SSLContext` with your own hostname verification.
+```java
+TlsConfig tlsCfg = ...;
+SSLContext sslCtx = ClientUtils.createSSLContext(tlsCfg);
+// use sslCtx as needed
+```
+
 ## Making various Consul API calls
 ### Setting the ACL token
 If ACL is enabled, you will need to assign a token that will be passed within the 'X-Consul-Token' HTTP header.
