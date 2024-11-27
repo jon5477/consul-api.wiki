@@ -20,6 +20,25 @@ ConsulClient client = new ConsulClient(b.build());
 ```
 
 ## Making various Consul API calls
+### Setting the ACL token
+If ACL is enabled, you will need to assign a token that will be passed within the 'X-Consul-Token' HTTP header.
+This token can be assigned like so:
+```java
+// during client construction
+ConsulRawClient.Builder b = ...;
+ConsulClient client = new ConsulClient(b.build(), "my-consul-acl-token"); // passing as CharSequence (less secure method)
+char[] consulAclToken = ...;
+ConsulClient client = new ConsulClient(b.build(), consulAclToken); // passing as char[] (preferred, more secure method)
+
+
+// after client construction
+ConsulClient client = ...;
+consul.setToken("my-consul-acl-token"); // passing as CharSequence (less secure method)
+// or...
+char[] consulAclToken = ...;
+consul.setToken(consulAclToken); // passing as char[] (preferred, more secure method)
+```
+It is much more preferrable to pass the Consul ACL token as a `char[]` to prevent String-pooling but the String method is kept for compatibility purposes.
 
 ### Consul KV API
 To make calls to the [Consul KV Store API](https://developer.hashicorp.com/consul/api-docs/kv):
