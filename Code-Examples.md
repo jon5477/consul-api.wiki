@@ -12,15 +12,18 @@ ConsulRawClient.Builder b = new ConsulRawClient.Builder()
     .setHost('172.16.0.1')
     .setPort(8501)
     .setPath('myConsulPath') // This will give a full URI path of https://172.16.0.1:8501/myConsulPath
+    .setProxy(...) // Set proxy settings
     .setTlsConfig(...) // Deprecated, provided for legacy implementations. Please migrate to "setSSLContext" as soon as possible
-    .setSSLContext(...) // Set your own `javax.net.ssl.SSLContext` instance that will construct the necessary SSLSocketFactory
-    .setConnectionManager(...) // Set your own HttpClientConnectionManager (Apache HTTP Client 5.x)
-    .setHttpClient(...); // Set your own HttpClient (Apache HTTP Client 5.x)
+    .setSSLContext(...) // Set your own `javax.net.ssl.SSLContext` for building the Java HttpClient instance
+    .setSSLParameters(...) // Set your own `javax.net.ssl.SSLParameters` for building the Java HttpClient instance
+    .setExecutor(...) // Set your own `java.util.concurrent.Executor` for building the Java HttpClient instance
+    .setHttpClient(...) // Set your own Java HttpClient (if you set this, `setSSLContext`/`setSSLParameters`/`setExecutor` will have no effect)
+    .setToken(...); // You can set the Consul ACL token here
 ConsulClient client = new ConsulClient(b.build());
 ```
 
 ## Migrating from TlsConfig to SSLContext
-The `com.ecwid.consul.transport.ClientUtils` class contains a method `createSSLContext` that can allow you to migrate from your existing `TlsConfig` to an `SSLContext`. This is called internally when the `ConsulRawClient` is built with a `TlsConfig` instance, **please note that SSL hostname verification is disabled when using this option**. If you need SSL hostname verification, please use `SSLContext` with your own hostname verification.
+The `com.ecwid.consul.transport.ClientUtils` class contains a method `createSSLContext` that can allow you to migrate from your existing `TlsConfig` to an `SSLContext`. This is called internally when the `ConsulRawClient` is built with a `TlsConfig` instance, **please note that SSL hostname verification and certificate validation are disabled when using this option**. Please use your own `SSLContext` to support hostname verification and certificate validation.
 ```java
 TlsConfig tlsCfg = ...;
 SSLContext sslCtx = ClientUtils.createSSLContext(tlsCfg);
@@ -47,7 +50,7 @@ consul.setToken("my-consul-acl-token"); // passing as CharSequence (less secure 
 char[] consulAclToken = ...;
 consul.setToken(consulAclToken); // passing as char[] (preferred, more secure method)
 ```
-It is much more preferrable to pass the Consul ACL token as a `char[]` to prevent String-pooling but the String method is kept for compatibility purposes.
+It is preferrable to pass the Consul ACL token as a `char[]` to prevent String-pooling but the `CharSequence` method is kept for compatibility purposes.
 
 ### Consul KV API
 To make calls to the [Consul KV Store API](https://developer.hashicorp.com/consul/api-docs/kv):
