@@ -107,7 +107,7 @@ newService.setCheck(serviceCheck);
 client.agentServiceRegister(newService);
 ```
 
-### Consul Agent API
+### Consul Health API
 To make calls to the [Consul Health API](https://developer.hashicorp.com/consul/api-docs/health):
 ```java
 // query for healthy services based on name (returns myapp_01 and myapp_02 if healthy)
