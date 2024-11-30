@@ -12,9 +12,9 @@ Add the following section to the `repositories` section of your `pom.xml`
 Then add the dependency:
 ```xml
 <dependency>
-  <groupId>com.ecwid.consul</groupId>
+  <groupId>io.github.jon5477</groupId>
   <artifactId>consul-api</artifactId>
-  <version>1.4.6</version>
+  <version>2.0.0-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -30,5 +30,5 @@ Add the following to your `build.gradle` file
 ```
 Then add the depedency:
 ```groovy
-compile "com.ecwid.consul:consul-api:1.4.6"
+compile "io.github.jon5477:consul-api:2.0.0-SNAPSHOT"
 ```
