@@ -1,7 +1,7 @@
 # Building
 Building from sources requires the following:
-* Java 17 (We use Eclipse Temurin)
-* Maven 3.6.3 or later (latest version of 3.9.8 is preferred)
+* Java 17 - We suggest using [Eclipse Temurin](https://adoptium.net/temurin/releases/) as this is what we use
+* [Maven](https://maven.apache.org/) 3.6.3 or later - Latest version is preferred
 
 ## Steps to build
 1. Checkout sources from source-control
