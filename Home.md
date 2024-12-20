@@ -8,6 +8,7 @@ This project is forked from the original [project](https://github.com/Ecwid/cons
 * Allow specifying an SSLContext/SSLParameters when constructing the HTTP Client
 * Properly handle setting the `X-Consul-Token` header on all API calls
 * Utilize `char[]` for handling secret tokens to prevent String interning (pooling)
+  - Cite: ["You should always collect and store security sensitive information in a char array instead."](https://docs.oracle.com/javase/6/docs/technotes/guides/security/crypto/CryptoSpec.html#PBEEx)
 * Removed several Consul API deprecations (i.e. Meta and Tags specifiers)
   - Add Filter to replace Meta and Tag specifiers
 * Code cleanup (formatting and addressing several issues found with error-prone)
